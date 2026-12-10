@@ -261,4 +261,53 @@ describe('InventoryPanel product editing', () => {
 
     expect(screen.queryByTestId('edit-card')).toBeNull();
   }, 15000);
+
+  it('allows editing product name and barcode and keeps edit backdrop non-interactive', async () => {
+    let capturedUpdates: Record<string, any> | null = null;
+    setupProductMocks({
+      onProductUpdate: (updates) => {
+        capturedUpdates = updates;
+      },
+      updateResult: {
+        data: {
+          id: 'prod-lays-1',
+          name: 'Galletas paquete grande',
+          price: 1.5,
+          cost: 0.9,
+          stock_quantity: 12,
+          barcode: '759123456',
+          is_active: true,
+          created_at: '2026-01-01T00:00:00.000Z',
+        },
+        error: null,
+      },
+    });
+
+    await render(<InventoryPanel readOnly={false} />, { wrapper: AllTheProviders });
+
+    const row = await screen.findByRole('button', { name: 'Editar Lays 80g' }, { timeout: 5000 });
+    await fireEvent.press(row);
+
+    const backdrop = await screen.findByTestId('edit-card-backdrop', {}, { timeout: 5000 });
+    expect(backdrop.props.pointerEvents).toBe('none');
+
+    const nameInput = await screen.findByTestId('edit-input-name', {}, { timeout: 5000 });
+    await fireEvent.changeText(nameInput, 'Galletas paquete grande');
+
+    const barcodeInput = await screen.findByTestId('edit-input-barcode', {}, { timeout: 5000 });
+    await fireEvent.changeText(barcodeInput, '759123456');
+
+    expect(screen.getByTestId('edit-input-name').props.value).toBe('Galletas paquete grande');
+    expect(screen.getByTestId('edit-input-barcode').props.value).toBe('759123456');
+
+    await fireEvent.press(screen.getByRole('button', { name: 'Guardar Cambios' }));
+
+    expect(await screen.findByText('Producto actualizado', {}, { timeout: 5000 })).toBeOnTheScreen();
+    expect(capturedUpdates).toEqual(
+      expect.objectContaining({
+        name: 'Galletas paquete grande',
+        barcode: '759123456',
+      })
+    );
+  }, 15000);
 });

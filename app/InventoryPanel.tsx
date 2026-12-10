@@ -103,6 +103,8 @@ const ProductItem = memo(({
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 1 }}
           style={StyleSheet.absoluteFill}
+          pointerEvents="none"
+          testID="edit-card-backdrop"
         />
         
         <TouchableOpacity 
@@ -142,15 +144,17 @@ const ProductItem = memo(({
           </View>
         </TouchableOpacity>
 
-        <Text style={styles.inputLabel}>Nombre</Text>
-        <TextInput
-          style={styles.input}
-          value={editState.name}
-          onChangeText={(v) => setEditing((e: any) => e ? { ...e, name: v } : null)}
-          placeholder="Nombre del producto"
-          placeholderTextColor={tokens.colors.textDim}
-          testID="edit-input-name"
-        />
+        <View>
+          <Text style={styles.inputLabel}>Nombre</Text>
+          <TextInput
+            style={styles.input}
+            value={editState.name}
+            onChangeText={(v) => setEditing((e: any) => e ? { ...e, name: v } : null)}
+            placeholder="Nombre del producto"
+            placeholderTextColor={tokens.colors.textDim}
+            testID="edit-input-name"
+          />
+        </View>
         <View style={styles.row}>
           <View style={[styles.flex1, styles.formSection]}>
             <Text style={styles.inputLabel}>Precio Venta</Text>
@@ -188,14 +192,17 @@ const ProductItem = memo(({
             />
           </View>
         </View>
-        <Text style={styles.inputLabel}>Código de barras</Text>
-        <TextInput
-          style={styles.input}
-          value={editState.barcode}
-          onChangeText={(v) => setEditing((e: any) => e ? { ...e, barcode: v } : null)}
-          placeholder="Opcional"
-          placeholderTextColor="#6A6A72"
-        />
+        <View>
+          <Text style={styles.inputLabel}>Código de barras</Text>
+          <TextInput
+            style={styles.input}
+            value={editState.barcode}
+            onChangeText={(v) => setEditing((e: any) => e ? { ...e, barcode: v } : null)}
+            placeholder="Opcional"
+            placeholderTextColor="#6A6A72"
+            testID="edit-input-barcode"
+          />
+        </View>
         <Text style={styles.inputLabel}>Categorías</Text>
         <View style={styles.catRow}>
           {categories.map((cat) => (
@@ -211,6 +218,7 @@ const ProductItem = memo(({
                   start={{ x: 0, y: 0 }}
                   end={{ x: 1, y: 1 }}
                   style={StyleSheet.absoluteFill}
+                  pointerEvents="none"
                 />
               )}
               <Text style={[styles.catText, editState.categories.includes(cat) && styles.catTextActive]}>
@@ -257,6 +265,7 @@ const ProductItem = memo(({
               start={{ x: 0, y: 0 }}
               end={{ x: 1, y: 1 }}
               style={StyleSheet.absoluteFill}
+              pointerEvents="none"
             />
             <Icon name={isPending ? 'loader' : 'check'} size={18} color="#FFFFFF" />
             <Text style={styles.saveBtnText}>
@@ -994,6 +1003,7 @@ export const InventoryPanel = memo(function InventoryPanel({
                 start={{ x: 0, y: 0 }}
                 end={{ x: 1, y: 1 }}
                 style={StyleSheet.absoluteFill}
+                pointerEvents="none"
               />
               <Icon name={showAddForm ? 'close' : 'plus'} size={14} color="#FFF" />
               <Text style={styles.addBtnTextMini}>{showAddForm ? 'Cerrar' : 'Nuevo'}</Text>
@@ -1010,6 +1020,7 @@ export const InventoryPanel = memo(function InventoryPanel({
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 1 }}
             style={StyleSheet.absoluteFill}
+            pointerEvents="none"
           />
           <View style={styles.categoryManagerHeader}>
             <View style={styles.managerTitleRow}>
@@ -1060,6 +1071,7 @@ export const InventoryPanel = memo(function InventoryPanel({
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 1 }}
             style={StyleSheet.absoluteFill}
+            pointerEvents="none"
           />
           <View style={styles.addFormHeader}>
             <View style={styles.addFormTitleRow}>
@@ -1207,6 +1219,7 @@ export const InventoryPanel = memo(function InventoryPanel({
                 start={{ x: 0, y: 0 }}
                 end={{ x: 1, y: 1 }}
                 style={StyleSheet.absoluteFill}
+                pointerEvents="none"
               />
               <Icon
                 name="check"
@@ -1243,6 +1256,7 @@ export const InventoryPanel = memo(function InventoryPanel({
           start={{ x: 0, y: 0 }}
           end={{ x: 0, y: 1 }}
           style={StyleSheet.absoluteFill}
+          pointerEvents="none"
         />
         
 
